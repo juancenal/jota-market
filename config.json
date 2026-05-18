@@ -1,0 +1,63 @@
+{
+  "wallets": [
+    { "name": "Mercado Pago", "product": "Cuenta Remunerada", "tna": 36.0 },
+    { "name": "Ualá", "product": "Cuenta Remunerada", "tna": 35.5 },
+    { "name": "Naranja X", "product": "Cuenta Digital", "tna": 35.0 }
+  ],
+  "fcis": [
+    { "nombre": "FIMA Premium", "tna": 34.0 },
+    { "nombre": "SuperAhorro pesos", "tna": 33.5 }
+  ],
+  "lecaps": [
+    { "ticker": "S31M5", "maturity": "2025-03-31" },
+    { "ticker": "S30J5", "maturity": "2025-06-30" }
+  ],
+  "soberanos": [
+    {
+      "ticker": "AL30D",
+      "ley": "local",
+      "flows": [
+        { "date": "2025-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2025-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2026-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2026-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2027-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2027-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2028-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2028-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2029-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2029-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2030-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2030-07-09", "amortization": 4.0, "interest": 0.38 }
+      ]
+    },
+    {
+      "ticker": "GD30D",
+      "ley": "ny",
+      "flows": [
+        { "date": "2025-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2025-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2026-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2026-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2027-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2027-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2028-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2028-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2029-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2029-07-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2030-01-09", "amortization": 4.0, "interest": 0.38 },
+        { "date": "2030-07-09", "amortization": 4.0, "interest": 0.38 }
+      ]
+    }
+  ],
+  "ons": [
+    {
+      "ticker": "YPFD",
+      "company": "YPF",
+      "flows": [
+        { "date": "2025-06-30", "amortization": 0, "interest": 4.25 },
+        { "date": "2025-12-31", "amortization": 100, "interest": 4.25 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendimientos AR</title>
+  <meta name="description" content="Comparador de rendimientos de productos financieros en Argentina">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">📈 Rendimientos AR</div>
+    <nav>
+      <button class="tab-btn active" data-target="mundo">🌍 Mundo</button>
+      <button class="tab-btn" data-target="ars">🇦🇷 ARS</button>
+      <button class="tab-btn" data-target="bonos">🏛️ Bonos</button>
+      <button class="tab-btn" data-target="ons">🏢 ONs</button>
+      <button class="tab-btn" data-target="portafolio">💼 Portafolio</button>
+      <button class="tab-btn" data-target="simulador">🧮 Simulador</button>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle">🌓</button>
+  </header>
+
+  <!-- News Marquee -->
+  <div class="news-marquee">
+    <div class="news-content" id="news-container">
+      Cargando noticias en vivo...
+    </div>
+  </div>
+
+  <main>
+    <!-- MUNDO TAB -->
+    <section id="mundo" class="section active">
+      <h2 style="display: flex; align-items: center; gap: 0.5rem;">Monitor Global <span class="live-dot"></span></h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Indicadores en tiempo real (Yahoo Finance)</p>
+      <div class="grid" id="mundo-grid">
+        <!-- Cards injected via JS -->
+      </div>
+      <div class="grid" style="margin-top: 2rem;">
+        <!-- TradingView Widget S&P500 -->
+        <div class="tradingview-widget-container" style="height: 350px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden;">
+          <div class="tradingview-widget-container__widget" style="height: calc(100% - 32px); width: 100%;"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {
+          "autosize": true,
+          "symbol": "CME_MINI:ES1!",
+          "interval": "15",
+          "timezone": "America/Argentina/Buenos_Aires",
+          "theme": "dark",
+          "style": "1",
+          "locale": "es",
+          "enable_publishing": false,
+          "hide_top_toolbar": true,
+          "hide_legend": true,
+          "save_image": false,
+          "container_id": "tradingview_sp500"
+        }
+          </script>
+        </div>
+        
+        <!-- TradingView Widget BTC -->
+        <div class="tradingview-widget-container" style="height: 350px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden;">
+          <div class="tradingview-widget-container__widget" style="height: calc(100% - 32px); width: 100%;"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {
+          "autosize": true,
+          "symbol": "BINANCE:BTCUSDT",
+          "interval": "15",
+          "timezone": "America/Argentina/Buenos_Aires",
+          "theme": "dark",
+          "style": "1",
+          "locale": "es",
+          "enable_publishing": false,
+          "hide_top_toolbar": true,
+          "hide_legend": true,
+          "save_image": false,
+          "container_id": "tradingview_btc"
+        }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARS TAB -->
+    <section id="ars" class="section">
+      <h2 style="margin-bottom: 1rem;">Módulo Dólar</h2>
+      <div class="grid" id="dolar-grid" style="margin-bottom: 2rem;">
+        <!-- Dolar cards injected via JS -->
+      </div>
+      <h2>Mercado ARS</h2>
+      
+      <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Billeteras y Cuentas Remuneradas</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Producto</th><th>TNA %</th><th>TEA Estimada %</th></tr></thead>
+          <tbody id="ars-billeteras"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Fondos Comunes de Inversión (Liquidez)</h3>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Fondo</th><th>TNA (Diaria) %</th></tr></thead>
+          <tbody id="ars-fcis"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2rem; margin-bottom: 1rem;">LECAPs y BONCAPs</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="0" data-type="string">Ticker</th>
+              <th data-sort="1" data-type="string">Vencimiento</th>
+              <th data-sort="2" data-type="number">Precio ARS</th>
+              <th data-sort="3" data-type="number">TIR Estimada</th>
+            </tr>
+          </thead>
+          <tbody id="ars-lecaps">
+            <tr>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 80px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 80px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+            </tr>
+            <tr>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 80px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 80px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Bonos CER</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="0" data-type="string">Ticker</th>
+              <th data-sort="1" data-type="number">Precio ARS</th>
+              <th data-sort="2" data-type="number">TIR Real Estimada</th>
+            </tr>
+          </thead>
+          <tbody id="ars-cer"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BONOS TAB -->
+    <section id="bonos" class="section">
+      <h2>Soberanos USD (Yield Curve)</h2>
+      <div class="chart-container" style="height: 300px; margin-bottom: 2rem;">
+        <canvas id="soberanos-chart"></canvas>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="0" data-type="string">Ticker</th>
+              <th data-sort="1" data-type="string">Ley</th>
+              <th data-sort="2" data-type="number">Precio USD</th>
+              <th data-sort="3" data-type="number">TIR (YTM)</th>
+              <th data-sort="4" data-type="number">MDuration</th>
+            </tr>
+          </thead>
+          <tbody id="bonos-table">
+            <tr>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 50px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 80px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+              <td><div class="skeleton" style="width: 60px; height: 20px;"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ONS TAB -->
+    <section id="ons" class="section">
+      <h2>Obligaciones Negociables Corporativas</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Haz clic en cualquier ON para abrir la calculadora interactiva.</p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="0" data-type="string">Empresa</th>
+              <th data-sort="1" data-type="string">Ticker</th>
+              <th data-sort="2" data-type="number">Precio USD</th>
+              <th data-sort="3" data-type="number">TIR (YTM)</th>
+              <th data-sort="4" data-type="number">MDuration</th>
+            </tr>
+          </thead>
+          <tbody id="ons-table"></tbody>
+        </table>
+      </div>
+    </section>
+    <!-- PORTAFOLIO TAB -->
+    <section id="portafolio" class="section">
+      <h2>Mi Portafolio</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Sigue tus bonos guardados y su rendimiento en tiempo real.</p>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="0" data-type="string">Ticker</th>
+              <th data-sort="1" data-type="number">Cant.</th>
+              <th data-sort="2" data-type="number">P. Compra</th>
+              <th data-sort="3" data-type="number">P. Actual</th>
+              <th data-sort="4" data-type="number">Rendimiento (PNL)</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="portafolio-table">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SIMULADOR TAB -->
+    <section id="simulador" class="section">
+      <h2>Simulador de Inversión</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Calcula el interés compuesto de tu dinero en Fondos y Billeteras.</p>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px; background: var(--bg-panel); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div class="input-group">
+            <label>Capital Inicial (ARS)</label>
+            <input type="number" id="sim-capital" value="1000000" step="10000">
+          </div>
+          <div class="input-group">
+            <label>TNA Referencia (%)</label>
+            <input type="number" id="sim-tna" step="0.1" placeholder="Se llena automáticamente">
+            <small style="color: var(--text-secondary);">Promedio entre FCI y Billeteras.</small>
+          </div>
+          <button id="sim-btn" style="width: 100%; padding: 0.75rem; background: var(--accent-color); color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 1rem;">Calcular Proyección</button>
+        </div>
+        <div style="flex: 2; min-width: 300px; height: 300px;" class="chart-container">
+          <canvas id="simulador-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Calculadora Modal -->
+  <div class="modal" id="calc-modal">
+    <div class="modal-content">
+      <button class="close-btn" id="close-calc">×</button>
+      <h2 id="calc-title">Calculadora de Bono</h2>
+      <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px;">
+          <div class="input-group">
+            <label>Precio de Entrada (USD/ARS)</label>
+            <input type="number" id="calc-price" step="0.01">
+          </div>
+          <div class="input-group">
+            <label>TIR Objetivo (YTM %)</label>
+            <input type="number" id="calc-target-ytm" step="0.01" placeholder="Ej: 15.5">
+            <small style="color: var(--text-secondary);">Si cambias la TIR, el Precio se ajustará automáticamente.</small>
+          </div>
+          <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--accent-color);">Resultados</h3>
+            <p>TIR (YTM): <strong id="calc-ytm">--%</strong></p>
+            <p>Duration (Macaulay): <strong id="calc-dur">-- años</strong></p>
+          </div>
+        </div>
+        <div style="flex: 1; min-width: 250px; display: flex; flex-direction: column;">
+          <h3 style="margin-bottom: 0.5rem; color: var(--text-secondary);">Flujos de Fondos</h3>
+          <div class="chart-container" style="flex: 1; min-height: 200px; margin-top: 0; padding: 0.5rem;">
+            <canvas id="cashflow-chart"></canvas>
+          </div>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <button id="btn-whatsapp" style="flex: 1; background: #25D366; color: white; border: none; padding: 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600;">Compartir WA</button>
+            <button id="btn-add-portfolio" style="flex: 1; background: transparent; color: var(--accent-color); border: 1px solid var(--accent-color); padding: 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600;">+ Portafolio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
